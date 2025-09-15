@@ -1,0 +1,27 @@
+[package]
+name = "polygon-indexer"
+version = "0.1.0"
+edition = "2024"
+description = "A real-time indexer for Polygon blockchain to calculate cumulative net-flows of POL tokens to Binance"
+authors = ["Harshita Jain <jainh172020@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/harshita-0822/polygon-indexer"
+keywords = ["blockchain", "polygon", "indexer", "pol", "binance"]
+categories = ["cryptography::cryptocurrencies", "database"]
+
+[dependencies]
+ethers = { version = "2.0", features = ["ws"] }
+rusqlite = { version = "0.31", features = ["bundled"] }  # SQLite for storage
+tokio = { version = "1", features = ["full"] }  # Async runtime
+serde = { version = "1", features = ["derive"] }  # Serialization
+anyhow = "1"  # Error handling
+clap = { version = "4", features = ["derive"] }  # CLI interface
+eyre = "0.6"  # Enhanced error handling
+hex = "0.4"  # Address handling
+chrono = "0.4"  # Timestamps
+num-bigint = "0.4"  # For handling large numbers
+num-traits = "0.2"  # Traits for bigint operations
+once_cell = "1.19"
+[profile.release]
+opt-level = 3  # Optimize for performance
+lto = true  # Enable link-time optimization
